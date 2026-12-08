@@ -1,0 +1,13 @@
+{
+  "lexicon": 1,
+  "id": "tools.spec.space.studyLog",
+  "defs": {
+    "main": {
+      "type": "space",
+      "description": "A learner's private log of study interaction events. Personal data: the authority is the learner.",
+      "key": "literal:self",
+      "title": "SPEC Study Log",
+      "collections": ["tools.spec.log.encounterBatch", "tools.spec.log.session"]
+    }
+  }
+}

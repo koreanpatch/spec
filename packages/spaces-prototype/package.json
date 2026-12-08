@@ -1,0 +1,28 @@
+{
+  "name": "spaces-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Scratch prototype: batched morpheme events in an atproto personal space (issue #3)",
+  "scripts": {
+    "roundtrip": "tsx src/roundtrip.ts",
+    "probe": "tsx src/probe.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.11.1 || >=25.1.0"
+  },
+  "dependencies": {
+    "@atproto/api": "0.33.3",
+    "@atproto/space": "0.1.1",
+    "@atproto/syntax": "0.8.0",
+    "@atproto/lexicon": "^0.7.24"
+  },
+  "devDependencies": {
+    "@atproto/dev-env": "0.8.6",
+    "@atproto/pds": "0.6.6",
+    "vitest": "^3.2.0",
+    "@atproto/oauth-client-node": "0.5.25"
+  }
+}

@@ -9,7 +9,7 @@
     "test": "pnpm -r --if-present run test"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "bcrypt", "sharp"]
+    "onlyBuiltDependencies": ["esbuild", "bcrypt", "sharp", "better-sqlite3"]
   },
   "devDependencies": {
     "typescript": "^5.7.3",
