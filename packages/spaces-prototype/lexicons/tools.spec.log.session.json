@@ -1,0 +1,22 @@
+{
+  "lexicon": 1,
+  "id": "tools.spec.log.session",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "One study session in one app. Its encounters are in tools.spec.log.encounterBatch records with the same sessionId.",
+      "record": {
+        "type": "object",
+        "required": ["sessionId", "appDid", "startedAt", "endedAt", "schemaVersion"],
+        "properties": {
+          "sessionId": { "type": "string", "maxLength": 64 },
+          "appDid": { "type": "string", "format": "did" },
+          "startedAt": { "type": "string", "format": "datetime" },
+          "endedAt": { "type": "string", "format": "datetime" },
+          "schemaVersion": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
