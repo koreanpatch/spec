@@ -6,7 +6,7 @@ Scratch prototype for [issue #3](https://github.com/koreanpatch/spec/issues/3): 
 
 ## Run
 
-Needs Node `^22.22.3 || ^24.11.1 || >=25.1.0` (the PDS's requirement).
+Needs Node 24 or later, which `@atproto/dev-env` requires. On Node 22 (what CI uses) the acceptance checks are skipped with a warning.
 
 ```sh
 pnpm install
