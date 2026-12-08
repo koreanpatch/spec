@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { type RoundTripResult, runRoundTrip } from '../src/roundtrip.js'
+import type { RoundTripResult } from '../src/roundtrip.js'
 
 let r: RoundTripResult
 
@@ -9,6 +9,8 @@ if (tooOld) console.warn('SKIPPED: the acceptance checks need Node >=24')
 
 describe.skipIf(tooOld)('acceptance checks', () => {
   beforeAll(async () => {
+    // Imported here: loading dev-env already fails on Node 22.
+    const { runRoundTrip } = await import('../src/roundtrip.js')
     r = await runRoundTrip()
   }, 180_000)
 
