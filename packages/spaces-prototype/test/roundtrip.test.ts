@@ -39,6 +39,9 @@ describe.skipIf(tooOld)('acceptance checks', () => {
   })
 
   it('reaches the same digest by incremental and full sync', () => {
+    // sync() falls back to a full sync on a mismatch, which would also pass below.
+    expect(r.incremental.firstHalfMode).toBe('incremental')
+    expect(r.incremental.mode).toBe('incremental')
     expect(r.incremental.matchesCommit).toBe(true)
     expect(r.full.matchesCommit).toBe(true)
     expect(r.full.digest).toBe(r.incremental.digest)
