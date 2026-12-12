@@ -36,15 +36,11 @@ A public lexicon should **never** encode SPEC's private interpretation of an eve
 
 ## Known build issues (read before touching codegen)
 
-### YAML/JSON codegen drift
+### Invalid lexicons are skipped by codegen
 
-`LEXICON_GUIDE.md` documents YAML as the intended lexicon authoring format (`pnpm generate` runs YAML → JSON → `@atproto/lex-cli gen-api` → TypeScript). **In practice, `packages/spec-sdk/src/lexicons/` currently contains only `.json` files — zero `.yaml` sources exist.** `scripts/generate.ts` filters `readdirSync(LEXICONS_DIR)` for `.yaml` extensions only, so running `pnpm generate` today finds zero input files, writes zero files into `tmp-lexicons/`, and then **crashes** (`ENOENT`, `lex gen-api` fails trying to glob `tmp-lexicons/*.json` when the directory is empty) rather than silently succeeding with empty output. Confirmed by direct reproduction: `pnpm --filter spec-sdk generate` currently fails, which means **`pnpm build` at the repo root currently fails too** (spec-sdk's `build` script is `pnpm generate && tsc`).
+`scripts/generate.ts` reads both `.json` and `.yaml` sources from `packages/spec-sdk/src/lexicons/` (today they are all `.json`, although `LEXICON_GUIDE.md` describes YAML authoring). It also drops `extends`, which is not part of the Lexicon language, so `signedEventBase` fields are **not** merged into the generated record types.
 
-**This is a known TODO, not fixed in this pass.** YAML-as-source-of-truth still appears to be the intended design per `LEXICON_GUIDE.md`, so the correct fix is most likely one of:
-1. Add the missing `.yaml` sources (hand-author or mechanically convert the existing `.json` files back to `.yaml`), keeping `.json` as the generated/derived artifact as originally intended, or
-2. If YAML authoring is no longer wanted, deliberately repoint `scripts/generate.ts` at `.json` sources directly and update `LEXICON_GUIDE.md` to match.
-
-Do not silently pick one without confirming which one the maintainers actually want — this changes the authoring workflow for every future lexicon contribution.
+Many lexicons are not valid Lexicon yet: `"type": "number"`, and inline `"type": "object"` properties with a `ref`. `lex gen-api` prints `Invalid lexicon <file>` for each one and generates nothing for it, while the build still passes. Check that output after `pnpm generate` before relying on a generated type.
 
 ### Phantom `apps/*` workspace glob
 

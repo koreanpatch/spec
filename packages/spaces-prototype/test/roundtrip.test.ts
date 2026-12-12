@@ -3,7 +3,7 @@ import type { RoundTripResult } from '../src/roundtrip.js'
 
 let r: RoundTripResult
 
-// @atproto/dev-env needs Node 24 (AsyncDisposableStack); CI is on 22.
+// @atproto/dev-env needs Node 24 (AsyncDisposableStack).
 const tooOld = Number(process.versions.node.split('.')[0]) < 24
 if (tooOld) console.warn('SKIPPED: the acceptance checks need Node >=24')
 

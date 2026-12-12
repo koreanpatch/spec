@@ -6,7 +6,7 @@ import {
   exportEd25519PublicKey,
   importEd25519PublicKey,
   importEd25519PrivateKey,
-} from "../../../src/crypto/signing-ed25519.js";
+} from "../../../../src/crypto/signing-ed25519.js";
 
 const sampleClaim = {
   record: "at://did:plc:abc123/com.example.lexicon/vocab-1",

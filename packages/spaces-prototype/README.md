@@ -6,7 +6,7 @@ Scratch prototype for [issue #3](https://github.com/koreanpatch/spec/issues/3): 
 
 ## Run
 
-Needs Node 24 or later, which `@atproto/dev-env` requires. On Node 22 (what CI uses) the acceptance checks are skipped with a warning.
+Needs Node 24 or later, which `@atproto/dev-env` requires. On older versions the acceptance checks are skipped with a warning. CI uses Node 24.
 
 ```sh
 pnpm install

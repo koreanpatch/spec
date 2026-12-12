@@ -26,7 +26,7 @@ A lexicon here should describe a **raw, verifiable, app-agnostic event** ("word 
 
 ## Known issues (see `AGENTS.md` for full detail)
 
-- **Codegen drift:** `scripts/generate.ts` expects `.yaml` lexicon sources; only `.json` files are checked in today, so `pnpm generate` (and therefore `pnpm build`) currently **fails with an error** (confirmed by reproduction — not a silent no-op). Documented TODO — do not "fix" by guessing without checking `LEXICON_GUIDE.md`'s intended authoring workflow first.
+- **Invalid lexicons are skipped:** `lex gen-api` prints `Invalid lexicon <file>` (for example `"type": "number"`) and generates nothing for that file, while `pnpm build` still passes. See "Known build issues" in `AGENTS.md`.
 - **npm-publish blocker:** `spec-sdk` isn't published; `spec-server`/`spec-score` depend on it via local `file:` paths today. Publishing `0.x` to public npm is the recommended fix — a deliberate maintainer action, not something to do as an agent side effect.
 
 ## Sibling repos
