@@ -13,11 +13,14 @@ mkdirSync(TMP_DIR, { recursive: true });
 rmSync(OUT_DIR, { recursive: true, force: true });
 mkdirSync(OUT_DIR, { recursive: true });
 
-const files = readdirSync(LEXICONS_DIR).filter((f) => f.endsWith(".yaml"));
+const sources = readdirSync(LEXICONS_DIR).filter((f) => /\.(json|yaml)$/.test(f));
 
-for (const file of files) {
-  const yaml = readFileSync(join(LEXICONS_DIR, file), "utf-8");
-  const json = parseYaml(yaml);
+for (const file of sources) {
+  const text = readFileSync(join(LEXICONS_DIR, file), "utf-8");
+  const json = file.endsWith(".yaml") ? parseYaml(text) : JSON.parse(text);
+  // `extends` is not part of the Lexicon language. lex-cli copies it into
+  // lexicons.ts, where it fails the LexiconDoc type, so leave it out.
+  for (const def of Object.values<{ extends?: string }>(json.defs)) delete def.extends;
   const jsonFile = file.replace(/\.yaml$/, ".json");
   writeFileSync(join(TMP_DIR, jsonFile), JSON.stringify(json, null, 2));
 }

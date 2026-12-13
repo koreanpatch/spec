@@ -15,17 +15,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # NOTE: `pnpm build` is currently expected to fail on spec-sdk due to a
-      # known, documented codegen bug (scripts/generate.ts expects .yaml
-      # lexicon sources; only .json files are checked in today). See the
-      # "Known build issues" section in AGENTS.md / CLAUDE.md before treating
-      # a red build step here as a regression caused by your change.
       - name: Build
         run: pnpm build
 
