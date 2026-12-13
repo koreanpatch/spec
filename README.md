@@ -27,7 +27,7 @@ So: **massive integration** for passive data collection, **user-owned data** and
 
 SPEC follows [ATProto](https://atproto.com) culture: lexicon-first schemas, DIDs for identity, signed data, and open tooling. This repo holds the **libraries**; the **servers** we run are separate, private repos.
 
-- **spec-sdk** (this repo) – Lexicons (YAML → types), crypto, shared types. Source of truth for events and API shape.
+- **spec-sdk** (this repo) – Lexicons (JSON → types), crypto, shared types. Source of truth for events and API shape.
 - **spec-client** (this repo) – Client for apps: OAuth, DPoP, tokens, event writing, encryption, score fetch.
 - **spec-server** ([koreanpatch/spec-server](https://github.com/koreanpatch/spec-server)) – The provider we host: auth, OAuth 2.1 (PAR, authorize, token), event verification, learner profile computation, app registry. Apps and users talk to this server. Private.
 - **spec-score** ([koreanpatch/spec-score](https://github.com/koreanpatch/spec-score)) – A separate hosted service that aggregates a non-competitive, ELO-style trajectory score per user DID from the public ATProto firehose. It shares only DIDs with spec-server, never a database. Private.

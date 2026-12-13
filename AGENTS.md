@@ -38,7 +38,7 @@ A public lexicon should **never** encode SPEC's private interpretation of an eve
 
 ### An invalid lexicon fails the build
 
-`scripts/generate.ts` reads both `.json` and `.yaml` sources from `packages/spec-sdk/src/lexicons/` (today they are all `.json`, although `LEXICON_GUIDE.md` describes YAML authoring). `lex gen-api` prints `Invalid lexicon <file>` for a file it cannot parse, leaves it out and exits 0, so the script then checks that every source reached the output and fails if one did not. `tsc` fails on keys Lexicon does not define, such as `ref` on a string or `maxItems` on an array.
+`scripts/generate.ts` reads both `.json` and `.yaml` sources from `packages/spec-sdk/src/lexicons/` (today they are all `.json`). `lex gen-api` prints `Invalid lexicon <file>` for a file it cannot parse, leaves it out and exits 0, so the script then checks that every source reached the output and fails if one did not. `tsc` fails on keys Lexicon does not define, such as `ref` on a string or `maxItems` on an array.
 
 Writing lexicons:
 

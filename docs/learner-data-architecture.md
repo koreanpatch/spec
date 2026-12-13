@@ -61,6 +61,8 @@ growthZoneLow/High — recommended E_diff band for this learner
 computedAt         — last update timestamp
 ```
 
+`specDecimal`, `growthZoneLow` and `growthZoneHigh` are integers scaled by 10,000 (0.5 is written as 5000). `specDecimal` ranges from 10000 to 100000 (1–10); each growth zone bound ranges from 0 to 10000 (0–1).
+
 This record does **not** expose raw BKT posteriors, V/M/D/T threshold tables, or encounter history.
 
 #### `tools.spec.profile.elo` (singleton)
