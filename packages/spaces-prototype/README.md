@@ -58,7 +58,7 @@ The synthetic `eventId` is 64 hex characters, about a quarter of each encounter.
 
 1. **Refused writes still spend the learner's points.** An `applyWrites` rejected with `403 ScopeMissingError` is charged to the account's `space-write` buckets. In the round trip the counter reads 172 after `clearRecords`: 165 for the writes, 3 each for the two refused calls, and 1 for the clear. So any OAuth app the learner has signed in to, with no access to this space, can use up their space write budget.
 2. **The request size limit binds before the write count.** `applyWrites` allows 200 writes but only a 1,000,000 byte body (`413 PayloadTooLargeError`). At 200 encounters (about 61 KB) per record, a call holds about 15 records.
-3. **Records cannot hold floats.** `tools.spec.event.encounter_defs#candidateAnalysisRef.freq` is declared `"type": "number"`, which is not a Lexicon type, and the PDS rejects `0.5` with `Invalid number`. This prototype declares `freq` as an integer.
+3. **Records cannot hold floats.** The PDS rejects `0.5` with `Invalid number`. `tools.spec.event.encounter_defs#candidateAnalysisRef.freq` is therefore an integer scaled by 10,000 ([issue #5](https://github.com/koreanpatch/spec/issues/5)). This prototype declares its own `freq` as an integer and writes synthetic values, unscaled.
 4. **The PDS does not validate these records.** Writes report `validationStatus: "unknown"`, and `validate: true` fails with `Unknown lexicon type`, even with the lexicons published. The reader must validate what it reads. Here only the writer's records are checked, in `test/records.test.ts`.
 5. **`clearRecords` leaves no trace in the oplog.** `listRepoOps(since)` returns no ops and the empty-repo commit. Only the digest comparison shows the data is gone, so a reader that applies ops without comparing digests would keep everything.
 6. **Reads with the learner's own OAuth session carry no commit MAC** unless requested. This reader does not request one and trusts the connection to the PDS.
@@ -66,7 +66,7 @@ The synthetic `eventId` is 64 hex characters, about a quarter of each encounter.
 
 ## Open questions
 
-- Is bibim's `freq` an integer? If not, the real lexicon needs a scaled integer or a string.
+- bibim removed `Analysis.freq` in bundle v19. What should a producer write in the required `freq` now?
 - Who deduplicates `eventId` across apps? Nothing in the space does.
 - `read_self` covers only the learner's own repo on their own PDS, so spec-server needs a live OAuth session per learner. Is that acceptable for background processing, given session lifetimes for the client type it will use?
 - The space type declaration must be resolvable for a bare `space:tools.spec.space.studyLog` grant to include its collections. Publishing it needs a `_lexicon` DNS record for `space.spec.tools`.

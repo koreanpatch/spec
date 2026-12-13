@@ -29,9 +29,9 @@
           "description": "Ordered POS/tag sequence for this candidate analysis (bibim identity.tag per morpheme). Distinguishes candidates that would otherwise look identical by lemma/pattern id alone.\n"
         },
         "freq": {
-          "type": "number",
+          "type": "integer",
           "minimum": 0,
-          "description": "bibim Analysis.freq for this candidate -- a corpus ranking score, ranking-only per bibim's own OUTPUT_SCHEMA invariant, NOT the SPEC frequency rank used by C_lex. Renormalize across the retained top-K candidates (w_j = freq_j / sum(freq)) before use; do not assume the emitted set sums to 1.\n"
+          "description": "Ranking score for this candidate, multiplied by 10,000 and rounded to an integer: a source value of 0.5 is written as 5000. Scaled because atproto records cannot hold floats. The source is bibim Analysis.freq (a raw corpus count, emitted up to bundle v18; later bibim releases emit none). Ranking only per bibim's own OUTPUT_SCHEMA invariant, NOT the SPEC frequency rank used by C_lex. Renormalize across the retained top-K candidates (w_j = freq_j / sum(freq)) before use, which cancels the scale; do not assume the emitted set sums to any total.\n"
         }
       }
     },
