@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 const COLLECTION = 'tools.spec.event.morpheme.encountered'
 const defs = JSON.parse(
-  await readFile(new URL('../../spec-sdk/src/lexicons/tools.spec.event.encounter_defs.json', import.meta.url), 'utf8'),
+  await readFile(new URL('../../spec-sdk/src/lexicons/tools.spec.event.encounterDefs.json', import.meta.url), 'utf8'),
 )
 const freqSchema = defs.defs.candidateAnalysisRef.properties.freq
 

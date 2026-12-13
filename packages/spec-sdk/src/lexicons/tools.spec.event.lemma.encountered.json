@@ -28,18 +28,18 @@
             "description": "Reference to the parent sentence.read event."
           },
           "hostLemma": {
-            "type": "object",
-            "description": "Resolved host lemma (5-char base62 id or headword-group id).",
-            "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostLemmaRef",
+            "description": "Resolved host lemma (5-char base62 id or headword-group id)."
           },
           "hostEojeol": {
-            "type": "object",
-            "description": "Eojeol (whitespace-delimited unit) and its position.",
-            "ref": "tools.spec.event.encounter_defs#hostEojeol"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostEojeol",
+            "description": "Eojeol (whitespace-delimited unit) and its position."
           },
           "outcome": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#encounterOutcome"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterOutcome"
           },
           "Y": {
             "type": "integer",
@@ -53,37 +53,13 @@
             "type": "boolean"
           },
           "compoundHint": {
-            "type": "object",
-            "description": "Present when the host eojeol is part of a compound.",
-            "properties": {
-              "compoundType": {
-                "type": "string",
-                "enum": [
-                  "verbal",
-                  "noun_native",
-                  "noun_hanja",
-                  "noun_hybrid"
-                ]
-              },
-              "isHeadComponent": {
-                "type": "boolean"
-              },
-              "componentRole": {
-                "type": "string",
-                "enum": [
-                  "head_noun",
-                  "modifier",
-                  "coordinate"
-                ]
-              }
-            },
-            "required": [
-              "compoundType"
-            ]
+            "type": "ref",
+            "ref": "#compoundHint",
+            "description": "Present when the host eojeol is part of a compound."
           },
           "confidence": {
-            "type": "number",
-            "ref": "tools.spec.event.encounter_defs#resolverConfidence"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#resolverConfidence"
           },
           "encounteredAt": {
             "type": "string",
@@ -97,10 +73,10 @@
           },
           "candidateAnalyses": {
             "type": "array",
-            "maxItems": 8,
+            "maxLength": 8,
             "items": {
-              "type": "object",
-              "ref": "tools.spec.event.encounter_defs#candidateAnalysisRef"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#candidateAnalysisRef"
             },
             "description": "Top-K bibim candidate analyses for the host eojeol when genuinely ambiguous (bibim's own enumerate-every-parse output), each carrying a raw freq. Optional; absent, or a single entry, means the eojeol was effectively unambiguous and hostLemma is the whole story. hostLemma always remains the single top-freq pick for consumers that don't need soft evidence. Enables the private enumerative/soft-evidence update (B9 S4.7) without requiring disambiguation before this event is emitted.\n"
           },
@@ -115,34 +91,66 @@
           "dictionaryRefs": {
             "type": "array",
             "items": {
-              "type": "object",
-              "ref": "tools.spec.event.encounter_defs#dictionaryColumnRef"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#dictionaryColumnRef"
             }
           },
           "sentenceContext": {
-            "type": "object",
-            "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record.",
-            "properties": {
-              "content": {
-                "type": "object",
-                "ref": "tools.spec.content.defs#contentRef",
-                "description": "Content-addressed reference (contentHash) to the source sentence. Replaces the removed surfaceSentence field."
-              },
-              "sourceUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "sourceDomain": {
-                "type": "string",
-                "maxLength": 64
-              },
-              "languageCode": {
-                "type": "string",
-                "maxLength": 10,
-                "default": "ko"
-              }
-            }
+            "type": "ref",
+            "ref": "#sentenceContext",
+            "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record."
           }
+        }
+      }
+    },
+    "compoundHint": {
+      "type": "object",
+      "properties": {
+        "compoundType": {
+          "type": "string",
+          "enum": [
+            "verbal",
+            "noun_native",
+            "noun_hanja",
+            "noun_hybrid"
+          ]
+        },
+        "isHeadComponent": {
+          "type": "boolean"
+        },
+        "componentRole": {
+          "type": "string",
+          "enum": [
+            "head_noun",
+            "modifier",
+            "coordinate"
+          ]
+        }
+      },
+      "required": [
+        "compoundType"
+      ]
+    },
+    "sentenceContext": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "ref",
+          "ref": "tools.spec.content.defs#contentRef",
+          "description": "Content-addressed reference (contentHash) to the source sentence. Replaces the removed surfaceSentence field."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceDomain": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "languageCode": {
+          "type": "string",
+          "maxLength": 10,
+          "default": "ko"
         }
       }
     }

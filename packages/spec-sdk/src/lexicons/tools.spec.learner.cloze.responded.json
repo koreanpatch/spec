@@ -27,9 +27,9 @@
             "description": "Reference to the parent sentence.read event the probe was drawn from."
           },
           "itemRef": {
-            "type": "object",
-            "description": "The lemma/argument the dropped slot referred to, when resolvable.",
-            "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostLemmaRef",
+            "description": "The lemma/argument the dropped slot referred to, when resolvable."
           },
           "antecedentType": {
             "type": "string",
@@ -77,29 +77,33 @@
             "format": "datetime"
           },
           "sentenceContext": {
-            "type": "object",
-            "description": "Optional copyright-safe source context. Full cloze/probe sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5): store the antecedent slot metadata (antecedentType, referentialDistance, competingAntecedents), the itemRef, and a contentHash reference here — never the cloze sentence surface. The full sentence lives only in a server-only Tier B record referenced by privateRecordRef.",
-            "properties": {
-              "content": {
-                "type": "object",
-                "ref": "tools.spec.content.defs#contentRef",
-                "description": "Content-addressed reference (contentHash) to the source sentence the probe was drawn from. Replaces the removed surfaceSentence/encryptedSentence fields."
-              },
-              "sensitivityClass": {
-                "type": "string",
-                "ref": "tools.spec.event.encounter_defs#sensitivityClass"
-              },
-              "sourceDomain": {
-                "type": "string",
-                "maxLength": 64
-              }
-            }
+            "type": "ref",
+            "ref": "#sentenceContext",
+            "description": "Optional copyright-safe source context. Full cloze/probe sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5): store the antecedent slot metadata (antecedentType, referentialDistance, competingAntecedents), the itemRef, and a contentHash reference here — never the cloze sentence surface. The full sentence lives only in a server-only Tier B record referenced by privateRecordRef."
           },
           "privateRecordRef": {
-            "type": "object",
+            "type": "ref",
             "ref": "tools.spec.event.defs#privateRecordRef",
             "description": "Optional opaque pointer to the server-only Tier B record (refType sentenceAnalysis/parseCache) that holds the full cloze sentence surface. Server-resolvable only."
           }
+        }
+      }
+    },
+    "sentenceContext": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "ref",
+          "ref": "tools.spec.content.defs#contentRef",
+          "description": "Content-addressed reference (contentHash) to the source sentence the probe was drawn from. Replaces the removed surfaceSentence/encryptedSentence fields."
+        },
+        "sensitivityClass": {
+          "type": "ref",
+          "ref": "tools.spec.event.encounterDefs#sensitivityClass"
+        },
+        "sourceDomain": {
+          "type": "string",
+          "maxLength": 64
         }
       }
     }

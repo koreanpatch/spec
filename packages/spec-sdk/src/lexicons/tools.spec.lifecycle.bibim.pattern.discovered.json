@@ -66,25 +66,16 @@
             "description": "Number of morpheme boundaries within surfaceForm. 1 = simple ending. 2+ = agglutinative chain.\n"
           },
           "confidence": {
-            "type": "number",
+            "type": "integer",
             "minimum": 0,
-            "maximum": 1,
-            "description": "Bibim confidence this is a real pattern vs. parsing noise. Below 0.60 likely tokenization artifact. 0.60+ triggers lexicographer task creation.\n"
+            "maximum": 10000,
+            "description": "Bibim confidence this is a real pattern vs. parsing noise. Below 6000 (0.6) likely tokenization artifact. 6000+ triggers lexicographer task creation. Multiplied by 10,000 and rounded to an integer: 0.5 is written as 5000."
           },
           "sampleSentences": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "text": {
-                  "type": "string",
-                  "maxLength": 1024
-                },
-                "sourceUrl": {
-                  "type": "string",
-                  "maxLength": 512
-                }
-              }
+              "type": "ref",
+              "ref": "#sampleSentence"
             },
             "maxLength": 5,
             "description": "Up to 5 sample sentences where this pattern was observed.\n"
@@ -116,6 +107,19 @@
             "default": "unknown",
             "description": "Best-guessed register from sentence context. Starts as unknown; lexicographer sets canonical on review."
           }
+        }
+      }
+    },
+    "sampleSentence": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 512
         }
       }
     }

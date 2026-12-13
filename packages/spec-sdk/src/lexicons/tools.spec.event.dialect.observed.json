@@ -27,16 +27,16 @@
             "maxLength": 256
           },
           "hostEojeol": {
-            "type": "object",
-            "ref": "tools.spec.event.encounter_defs#hostEojeol"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostEojeol"
           },
           "hostLemma": {
-            "type": "object",
-            "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostLemmaRef"
           },
           "dialectProfileId": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#dialectProfileId"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#dialectProfileId"
           },
           "observedSurface": {
             "type": "string",
@@ -47,25 +47,8 @@
             "maxLength": 128
           },
           "variantLink": {
-            "type": "object",
-            "properties": {
-              "standardFormLemma": {
-                "type": "object",
-                "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
-              },
-              "variantEdgeType": {
-                "type": "string",
-                "enum": [
-                  "ending_substitution",
-                  "vocabulary_substitution",
-                  "phonological_realization"
-                ]
-              },
-              "confidence": {
-                "type": "number",
-                "ref": "tools.spec.event.encounter_defs#resolverConfidence"
-              }
-            }
+            "type": "ref",
+            "ref": "#variantLink"
           },
           "observedAt": {
             "type": "string",
@@ -83,34 +66,59 @@
           "dictionaryRefs": {
             "type": "array",
             "items": {
-              "type": "object",
-              "ref": "tools.spec.event.encounter_defs#dictionaryColumnRef"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#dictionaryColumnRef"
             }
           },
           "sentenceContext": {
-            "type": "object",
-            "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record.",
-            "properties": {
-              "content": {
-                "type": "object",
-                "ref": "tools.spec.content.defs#contentRef",
-                "description": "Content-addressed reference (contentHash) to the source sentence. Replaces the removed surfaceSentence field."
-              },
-              "sourceUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "sourceDomain": {
-                "type": "string",
-                "maxLength": 64
-              },
-              "languageCode": {
-                "type": "string",
-                "maxLength": 10,
-                "default": "ko"
-              }
-            }
+            "type": "ref",
+            "ref": "#sentenceContext",
+            "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record."
           }
+        }
+      }
+    },
+    "variantLink": {
+      "type": "object",
+      "properties": {
+        "standardFormLemma": {
+          "type": "ref",
+          "ref": "tools.spec.event.encounterDefs#hostLemmaRef"
+        },
+        "variantEdgeType": {
+          "type": "string",
+          "enum": [
+            "ending_substitution",
+            "vocabulary_substitution",
+            "phonological_realization"
+          ]
+        },
+        "confidence": {
+          "type": "ref",
+          "ref": "tools.spec.event.encounterDefs#resolverConfidence"
+        }
+      }
+    },
+    "sentenceContext": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "ref",
+          "ref": "tools.spec.content.defs#contentRef",
+          "description": "Content-addressed reference (contentHash) to the source sentence. Replaces the removed surfaceSentence field."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceDomain": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "languageCode": {
+          "type": "string",
+          "maxLength": 10,
+          "default": "ko"
         }
       }
     }

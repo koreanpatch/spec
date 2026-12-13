@@ -16,26 +16,26 @@
         ],
         "properties": {
           "content": {
-            "type": "object",
+            "type": "ref",
             "ref": "tools.spec.content.defs#contentRef"
           },
           "textLevel": {
-            "type": "integer",
+            "type": "ref",
             "ref": "tools.spec.content.defs#specLevel",
             "description": "User-agnostic SPEC text level band for this content."
           },
           "zoneAtLevel": {
-            "type": "string",
+            "type": "ref",
             "ref": "tools.spec.content.defs#zone",
             "description": "Zone classification at textLevel for a default reference profile."
           },
           "contentRatingRef": {
-            "type": "object",
+            "type": "ref",
             "ref": "tools.spec.event.defs#privateRecordRef",
             "description": "Optional opaque reference to the private tools.spec.private.content.contentRating record (spec-server) that this public band was derived from. Lets spec-server correlate the public label with the full E_diff module vector without exposing it. Outside consumers cannot dereference it. refType SHOULD be 'contentRating'. See RECORD_REFERENCE_HIERARCHY.md S2."
           },
           "provenance": {
-            "type": "object",
+            "type": "ref",
             "ref": "tools.spec.content.defs#catalogProvenance"
           }
         }

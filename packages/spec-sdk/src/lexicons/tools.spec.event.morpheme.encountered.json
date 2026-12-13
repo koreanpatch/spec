@@ -82,8 +82,8 @@
             "description": "Up to 5 recent sentence contexts where this morpheme was encountered. Allows pattern review and exemplar-based learning.\n"
           },
           "outcome": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#encounterOutcome",
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterOutcome",
             "description": "BKT-grade outcome of this morpheme encounter, aligned with tools.spec.event.lemma.encountered so the M-axis has the same clean per-encounter signal as the V/compound/grammar axes. auto_read/marked_known/reviewed_correct/mined -> Y=1; lookup/hover/click/marked_unknown/reviewed_again/reviewed_incorrect -> Y=0.\n"
           },
           "Y": {
@@ -106,10 +106,10 @@
           },
           "candidateAnalyses": {
             "type": "array",
-            "maxItems": 8,
+            "maxLength": 8,
             "items": {
-              "type": "object",
-              "ref": "tools.spec.event.encounter_defs#candidateAnalysisRef"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#candidateAnalysisRef"
             },
             "description": "Top-K bibim candidate analyses for the host eojeol when genuinely ambiguous, each carrying a raw candidatePatternId + freq (bibim's own enumerate-every-parse output). Optional; absent, or a single entry, means the eojeol was effectively unambiguous and patternId is the whole story. Enables the private enumerative/soft-evidence update (B9 S4.7) -- e.g. an eojeol like 안 that could be negation-adverb, noun, or a contracted modifier -- without requiring disambiguation before this event is emitted.\n"
           },
