@@ -37,9 +37,9 @@
             "description": "Total encounters in the session that was the last day of the streak."
           },
           "daysSinceLastSession": {
-            "type": "number",
+            "type": "integer",
             "minimum": 0,
-            "description": "Days elapsed since the last session that would have maintained the streak."
+            "description": "Days elapsed since the last session that would have maintained the streak. Whole days, rounded down."
           },
           "sourceEventRef": {
             "type": "string",

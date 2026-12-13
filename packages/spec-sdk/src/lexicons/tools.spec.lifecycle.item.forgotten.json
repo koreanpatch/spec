@@ -52,9 +52,9 @@
             "description": "Total encounters before this forgetting milestone."
           },
           "daysSinceLastEncounter": {
-            "type": "number",
+            "type": "integer",
             "minimum": 0,
-            "description": "Days since last encounter."
+            "description": "Days since last encounter. Whole days, rounded down."
           },
           "sourceEventRef": {
             "type": "string",

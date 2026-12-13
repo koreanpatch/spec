@@ -32,171 +32,61 @@
             "description": "sha256(learnerDid + sourceId + content.contentHash + items snapshot). Computed client-side from the normalized sentence; the surface text itself is never stored on this public record."
           },
           "content": {
-            "type": "object",
+            "type": "ref",
             "ref": "tools.spec.content.defs#contentRef",
             "description": "Content-addressed reference (contentHash of the NFC-normalized captured sentence) that replaces the removed sentenceSurface/sentenceNormalised/sentenceTranslation fields. Full sentence surface text (Korean source or translation) must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); mining records carry item refs + contentHash + sourceId only."
           },
           "privateRecordRef": {
-            "type": "object",
+            "type": "ref",
             "ref": "tools.spec.event.defs#privateRecordRef",
             "description": "Optional opaque pointer to the server-only Tier B record (refType sentenceAnalysis/parseCache) holding the full captured surface, normalized form, and any translation. Server-resolvable only."
           },
           "sourceMetadata": {
-            "type": "object",
-            "properties": {
-              "sourceUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "sourceDomain": {
-                "type": "string",
-                "maxLength": 64
-              },
-              "sourceTitle": {
-                "type": "string",
-                "maxLength": 256
-              },
-              "sourceAuthor": {
-                "type": "string",
-                "maxLength": 128
-              },
-              "sourcePublishedAt": {
-                "type": "string",
-                "format": "datetime"
-              },
-              "mediaType": {
-                "type": "string",
-                "enum": [
-                  "text",
-                  "webtoon",
-                  "video_subtitles",
-                  "audio_transcript",
-                  "book"
-                ]
-              },
-              "audioRef": {
-                "type": "string",
-                "maxLength": 256
-              },
-              "clipStartMs": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "clipEndMs": {
-                "type": "integer",
-                "minimum": 0
-              }
-            }
+            "type": "ref",
+            "ref": "#sourceMetadata"
           },
           "items": {
             "type": "array",
-            "minItems": 1,
-            "maxItems": 16,
+            "minLength": 1,
+            "maxLength": 16,
             "items": {
-              "type": "object",
-              "properties": {
-                "lemmaRef": {
-                  "type": "object",
-                  "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
-                },
-                "morphemePatternId": {
-                  "type": "string",
-                  "maxLength": 128
-                },
-                "grammarPatternId": {
-                  "type": "string",
-                  "maxLength": 128
-                },
-                "compoundRef": {
-                  "type": "object",
-                  "properties": {
-                    "compositeLemma": {
-                      "type": "object",
-                      "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
-                    },
-                    "compoundType": {
-                      "type": "string",
-                      "enum": [
-                        "verbal",
-                        "noun_native",
-                        "noun_hanja",
-                        "noun_hybrid"
-                      ]
-                    }
-                  }
-                },
-                "entityRef": {
-                  "type": "object",
-                  "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
-                },
-                "itemRole": {
-                  "type": "string",
-                  "enum": [
-                    "primary",
-                    "secondary"
-                  ]
-                },
-                "eojeolSurface": {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                "eojeolOffset": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "characterRange": {
-                  "type": "object",
-                  "properties": {
-                    "start": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "end": {
-                      "type": "integer",
-                      "minimum": 0
-                    }
-                  }
-                }
-              },
-              "required": [
-                "itemRole",
-                "eojeolSurface"
-              ]
+              "type": "ref",
+              "ref": "#capturedItem"
             }
           },
           "observedFormalityTier": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#formalityTier"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#formalityTier"
           },
           "observedSituationalRegisters": {
             "type": "array",
             "items": {
-              "type": "string",
-              "ref": "tools.spec.event.encounter_defs#situationalRegisterCode"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#situationalRegisterCode"
             }
           },
           "observedSpeechStyles": {
             "type": "array",
             "items": {
-              "type": "string",
-              "ref": "tools.spec.event.encounter_defs#speechStyleCode"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#speechStyleCode"
             }
           },
           "observedSensitivityClass": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#sensitivityClass"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#sensitivityClass"
           },
           "dialectProfileId": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#dialectProfileId"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#dialectProfileId"
           },
           "dialectSurface": {
             "type": "string",
             "maxLength": 64
           },
           "confidence": {
-            "type": "number",
-            "ref": "tools.spec.event.encounter_defs#resolverConfidence"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#resolverConfidence"
           },
           "isNativeClozeCandidate": {
             "type": "boolean"
@@ -209,9 +99,140 @@
           "firstCardedAt": {
             "type": "string",
             "format": "datetime"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the sentence was captured."
           }
         }
       }
+    },
+    "sourceMetadata": {
+      "type": "object",
+      "properties": {
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceDomain": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sourceTitle": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "sourceAuthor": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sourcePublishedAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": [
+            "text",
+            "webtoon",
+            "video_subtitles",
+            "audio_transcript",
+            "book"
+          ]
+        },
+        "audioRef": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "clipStartMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clipEndMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "compoundRef": {
+      "type": "object",
+      "properties": {
+        "compositeLemma": {
+          "type": "ref",
+          "ref": "tools.spec.event.encounterDefs#hostLemmaRef"
+        },
+        "compoundType": {
+          "type": "string",
+          "enum": [
+            "verbal",
+            "noun_native",
+            "noun_hanja",
+            "noun_hybrid"
+          ]
+        }
+      }
+    },
+    "characterRange": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "capturedItem": {
+      "type": "object",
+      "properties": {
+        "lemmaRef": {
+          "type": "ref",
+          "ref": "tools.spec.event.encounterDefs#hostLemmaRef"
+        },
+        "morphemePatternId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "grammarPatternId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "compoundRef": {
+          "type": "ref",
+          "ref": "#compoundRef"
+        },
+        "entityRef": {
+          "type": "ref",
+          "ref": "tools.spec.event.encounterDefs#hostLemmaRef"
+        },
+        "itemRole": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        },
+        "eojeolSurface": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "eojeolOffset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "characterRange": {
+          "type": "ref",
+          "ref": "#characterRange"
+        }
+      },
+      "required": [
+        "itemRole",
+        "eojeolSurface"
+      ]
     }
   }
 }

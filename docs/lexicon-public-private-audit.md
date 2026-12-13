@@ -24,7 +24,7 @@ Public records identify content by **`contentHash`** (via `tools.spec.content.de
 | `tools.spec.learner.cloze.responded` | `sentenceContext.surfaceSentence`, `sentenceContext.encryptedSentence` | `sentenceContext.content` (contentRef) + `itemRef` + antecedent slot metadata + optional `privateRecordRef` |
 | `tools.spec.event.lemma.encountered` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
 | `tools.spec.event.compound.encountered` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
-| `tools.spec.event.grammar_pattern.encountered` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
+| `tools.spec.event.grammarPattern.encountered` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
 | `tools.spec.event.entity.encountered` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
 | `tools.spec.event.register.observed` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
 | `tools.spec.event.dialect.observed` | `sentenceContext.surfaceSentence` | `sentenceContext.content` (contentRef) |
@@ -50,7 +50,7 @@ Public records identify content by **`contentHash`** (via `tools.spec.content.de
 
 **Profile:** `tools.spec.profile.elo`, `tools.spec.profile.keys`, `tools.spec.profile.approvedApps`, `tools.spec.profile.learnerState`
 
-**Raw events:** all `tools.spec.event.*` (including `encounter_defs`, `defs`, and `event.hvpt.trial` — raw HVPT stimulus/response/outcome/latency)
+**Raw events:** all `tools.spec.event.*` (including `encounterDefs`, `defs`, and `event.hvpt.trial` — raw HVPT stimulus/response/outcome/latency)
 
 **Learner (raw responses):** `tools.spec.learner.cloze.responded` (raw signal-detection hit/miss/false_alarm/correct_reject). Note: `tools.spec.learner.specScore` stays **blocked/private** — the `learner.*` namespace holds raw responses here, not derived scores.
 
@@ -102,7 +102,7 @@ Trimmed lifecycle milestones (`item.forgotten` without `priorW`) are **notificat
 | `morpheme.encountered` lacks `outcome`/`Y` | Weak M-axis BKT vs `lemma`/`compound`/`grammar_pattern` | **DONE** — added `outcome` (required) + `Y` (optional) + `encounteredAt` (required), aligned with `lemma.encountered` |
 | `tools.spec.learner.cloze.responded` draft-only | No portable H/F → d′ → `CD_effective` | **DONE** — released as public raw signal-detection event (passes litmus; was wrongly grouped with `specScore`) |
 | `latencyMs` on reading encounters (RFC 017) | B9 Automaticity (`F`) falls back to outcome proxy | **DONE** — optional `latencyMs` added to lemma/morpheme/compound/grammar_pattern |
-| `candidateAnalyses` on ambiguous parses (RFC 017) | B9 soft-evidence / enumeration needs re-parse or hard single analysis | **DONE** — optional `candidateAnalyses[]` + new `encounter_defs#candidateAnalysisRef` added to lemma/morpheme/compound/grammar_pattern |
+| `candidateAnalyses` on ambiguous parses (RFC 017) | B9 soft-evidence / enumeration needs re-parse or hard single analysis | **DONE** — optional `candidateAnalyses[]` + new `encounterDefs#candidateAnalysisRef` added to lemma/morpheme/compound/grammar_pattern |
 | `tools.spec.event.hvpt.trial` (draft only) | B9 phonetic branch incomplete on firehose | **DONE** — released as public raw trial record (raw stimulus/response/outcome/latency only) |
 | `domainId`/`parentDomainId` taxonomy on `content.defs#contentRef` (RFC 017) | No recursive domain hierarchy for B9 domain rollups | **DONE** — added as optional taxonomy fields (structure only, no aggregates) |
 | Full `contentRating` / `sentenceAnalysis` blocked | Cannot recompute E_diff from firehose alone | **By design** — spec-server `content_rating` cache (still blocked) |

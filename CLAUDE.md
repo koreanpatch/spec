@@ -26,7 +26,7 @@ A lexicon here should describe a **raw, verifiable, app-agnostic event** ("word 
 
 ## Known issues (see `AGENTS.md` for full detail)
 
-- **Invalid lexicons are skipped:** `lex gen-api` prints `Invalid lexicon <file>` (for example `"type": "number"`) and generates nothing for that file, while `pnpm build` still passes. See "Known build issues" in `AGENTS.md`.
+- **An invalid lexicon fails the build.** No floats (integers scaled by 10,000), no inline nested objects, no underscores in NSIDs. See "Known build issues" in `AGENTS.md`.
 - **npm-publish blocker:** `spec-sdk` isn't published; `spec-server`/`spec-score` depend on it via local `file:` paths today. Publishing `0.x` to public npm is the recommended fix — a deliberate maintainer action, not something to do as an agent side effect.
 
 ## Sibling repos

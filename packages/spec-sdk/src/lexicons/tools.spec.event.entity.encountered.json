@@ -27,12 +27,12 @@
             "maxLength": 256
           },
           "hostEojeol": {
-            "type": "object",
-            "ref": "tools.spec.event.encounter_defs#hostEojeol"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostEojeol"
           },
           "hostLemma": {
-            "type": "object",
-            "ref": "tools.spec.event.encounter_defs#hostLemmaRef"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostLemmaRef"
           },
           "entityType": {
             "type": "string",
@@ -60,26 +60,12 @@
             "type": "boolean"
           },
           "entityRef": {
-            "type": "object",
-            "properties": {
-              "headwordGroupId": {
-                "type": "string",
-                "minLength": 5,
-                "maxLength": 5
-              },
-              "entityRole": {
-                "type": "string",
-                "enum": [
-                  "primary",
-                  "secondary",
-                  "reconfirmed"
-                ]
-              }
-            }
+            "type": "ref",
+            "ref": "#entityRef"
           },
           "outcome": {
-            "type": "string",
-            "ref": "tools.spec.event.encounter_defs#encounterOutcome"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterOutcome"
           },
           "Y": {
             "type": "integer",
@@ -92,8 +78,8 @@
             "type": "boolean"
           },
           "confidence": {
-            "type": "number",
-            "ref": "tools.spec.event.encounter_defs#resolverConfidence"
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#resolverConfidence"
           },
           "observedAt": {
             "type": "string",
@@ -111,34 +97,56 @@
           "dictionaryRefs": {
             "type": "array",
             "items": {
-              "type": "object",
-              "ref": "tools.spec.event.encounter_defs#dictionaryColumnRef"
+              "type": "ref",
+              "ref": "tools.spec.event.encounterDefs#dictionaryColumnRef"
             }
           },
           "sentenceContext": {
-            "type": "object",
-            "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record.",
-            "properties": {
-              "content": {
-                "type": "object",
-                "ref": "tools.spec.content.defs#contentRef",
-                "description": "Content-addressed reference (contentHash) to the source sentence. Replaces the removed surfaceSentence field."
-              },
-              "sourceUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "sourceDomain": {
-                "type": "string",
-                "maxLength": 64
-              },
-              "languageCode": {
-                "type": "string",
-                "maxLength": 10,
-                "default": "ko"
-              }
-            }
+            "type": "ref",
+            "ref": "#sentenceContext",
+            "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record."
           }
+        }
+      }
+    },
+    "entityRef": {
+      "type": "object",
+      "properties": {
+        "headwordGroupId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5
+        },
+        "entityRole": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "reconfirmed"
+          ]
+        }
+      }
+    },
+    "sentenceContext": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "ref",
+          "ref": "tools.spec.content.defs#contentRef",
+          "description": "Content-addressed reference (contentHash) to the source sentence. Replaces the removed surfaceSentence field."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceDomain": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "languageCode": {
+          "type": "string",
+          "maxLength": 10,
+          "default": "ko"
         }
       }
     }
