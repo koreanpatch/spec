@@ -2,86 +2,68 @@
 
 ## How Lexicons Work
 
-Every API endpoint and data type in SPEC is defined by a lexicon file. Lexicons are the single source of truth. TypeScript types, XRPC client methods, and server route validation are all generated from them.
-
-Lexicons use ATProto's Lexicon v1 schema language. We author them in YAML for readability and convert to JSON for tooling.
+The API endpoints and data types in SPEC are defined by lexicon files, written as JSON in ATProto's [Lexicon v1](https://atproto.com/specs/lexicon) schema language. TypeScript types and XRPC client methods are generated from them.
 
 ## File Location
 
 ```
 packages/spec-sdk/src/lexicons/
-  tools.spec.oauth.defs.yaml
-  tools.spec.oauth.par.yaml
-  tools.spec.oauth.token.yaml
-  tools.spec.account.defs.yaml
+  tools.spec.oauth.defs.json
+  tools.spec.oauth.par.json
+  tools.spec.account.defs.json
   ...
 ```
 
-Filename = NSID. `tools.spec.oauth.par.yaml` defines the `tools.spec.oauth.par` lexicon.
+Filename = NSID. `tools.spec.oauth.par.json` defines the `tools.spec.oauth.par` lexicon.
 
 ## Adding a New Endpoint
 
-Create a YAML file named after your NSID:
+Create a JSON file named after your NSID. This is `tools.spec.account.get.json`:
 
-```yaml
-# packages/spec-sdk/src/lexicons/tools.spec.score.calculate.yaml
-lexicon: 1
-id: tools.spec.score.calculate
-defs:
-  main:
-    type: procedure
-    input:
-      encoding: application/json
-      schema:
-        type: ref
-        ref: tools.spec.score.defs#calculateInput
-    output:
-      encoding: application/json
-      schema:
-        type: ref
-        ref: tools.spec.score.defs#calculateOutput
-    errors:
-      - name: InvalidInput
+```json
+{
+  "lexicon": 1,
+  "id": "tools.spec.account.get",
+  "description": "Get account information by DID.",
+  "defs": {
+    "main": {
+      "type": "query",
+      "parameters": {
+        "type": "params",
+        "required": ["did"],
+        "properties": {
+          "did": { "type": "string", "format": "did" }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": { "type": "ref", "ref": "tools.spec.account.defs#accountInfo" }
+      },
+      "errors": [{ "name": "AccountNotFound" }]
+    }
+  }
+}
 ```
 
 ## Adding Shared Types
 
-Group related types in a `*.defs` lexicon:
+Group related types in a `*.defs` lexicon. Part of `tools.spec.account.defs.json`:
 
-```yaml
-# packages/spec-sdk/src/lexicons/tools.spec.score.defs.yaml
-lexicon: 1
-id: tools.spec.score.defs
-defs:
-  calculateInput:
-    type: object
-    required:
-      - user_did
-      - activity_type
-    properties:
-      user_did:
-        type: string
-        format: did
-      activity_type:
-        type: string
-        enum:
-          - reading
-          - writing
-          - listening
-          - speaking
-
-  calculateOutput:
-    type: object
-    required:
-      - score
-      - level
-    properties:
-      score:
-        type: integer
-        minimum: 0
-        maximum: 10000
-      level:
-        type: string
+```json
+{
+  "lexicon": 1,
+  "id": "tools.spec.account.defs",
+  "defs": {
+    "createAccountOutput": {
+      "type": "object",
+      "required": ["did", "handle"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "handle": { "type": "string", "format": "handle" }
+      }
+    }
+  }
+}
 ```
 
 ## Generate Types
@@ -92,16 +74,20 @@ After adding or modifying any lexicon:
 pnpm generate
 ```
 
-This runs the pipeline: YAML -> JSON -> `@atproto/lex-cli gen-api` -> TypeScript in `src/generated/`.
+This runs the pipeline: JSON lexicons -> `@atproto/lex-cli gen-api` -> TypeScript in `packages/spec-sdk/src/generated/`.
+
+An invalid lexicon fails the build. Before writing one, read the writing rules (no floats, no inline nested objects, `minLength` / `maxLength` for array limits, no underscores in NSIDs) under [Known build issues in AGENTS.md](AGENTS.md#known-build-issues-read-before-touching-codegen).
 
 ## NSID Convention
 
 ```
-tools.spec.<domain>.<action>
+tools.spec.<domain>.<name>
 tools.spec.<domain>.defs        (shared types for domain)
 ```
 
-Domains so far: `oauth`, `account`. Add new domains as needed: `score`, `progress`, `content`.
+Some names have more than one segment, such as `tools.spec.event.word.saved`.
+
+Domains so far: `account`, `content`, `event`, `learner`, `lifecycle`, `mining`, `oauth`, `profile`, `registry`, `srs`.
 
 ## Primary Types
 
@@ -115,39 +101,14 @@ Domains so far: `oauth`, `account`. Add new domains as needed: `score`, `progres
 1. Every lexicon file has exactly one NSID (`id` field)
 2. The `main` definition is the primary type (query/procedure/record)
 3. Non-main definitions are shared types referenced via `#fragmentName`
-4. Cross-file references use full NSID: `tools.spec.score.defs#calculateInput`
+4. Cross-file references use full NSID: `tools.spec.account.defs#accountInfo`
 5. New fields on existing types must be optional (backward compatibility)
 6. Removing required fields is a breaking change -- create a new NSID instead
-
-## Type Reference
-
-| Lexicon Type | Description |
-|---|---|
-| `string` | Unicode text, optional `format`, `enum`, `maxLength` |
-| `integer` | Signed integer, optional `minimum`, `maximum` |
-| `boolean` | True/false |
-| `bytes` | Raw binary data |
-| `array` | Typed list with `items` schema |
-| `object` | Structured type with `properties` |
-| `ref` | Reference to another definition |
-| `union` | One of multiple referenced types |
-| `unknown` | Any valid data object |
-
-## String Formats
-
-| Format | Example |
-|---|---|
-| `did` | `did:plc:abc123` |
-| `handle` | `user.spec.tools` |
-| `datetime` | `2026-01-15T09:30:00.000Z` |
-| `uri` | `https://spec.tools/...` |
-| `at-uri` | `at://did:plc:abc123/tools.spec.score/...` |
 
 ## Forking and Customizing
 
 To create your own namespace:
 
 1. Fork this repo
-2. Rename NSID prefix from `tools.spec` to `com.yourorg`
+2. Rename the `tools.spec` prefix to `com.yourorg` in each lexicon's filename, `id` and `ref`s
 3. Run `pnpm generate`
-4. All types and clients regenerate under your namespace
