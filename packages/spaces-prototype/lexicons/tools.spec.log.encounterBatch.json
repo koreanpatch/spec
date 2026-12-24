@@ -1,0 +1,63 @@
+{
+  "lexicon": 1,
+  "id": "tools.spec.log.encounterBatch",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A chunk of one session's encounters. Raw facts only: no sentence text, running counters or per-event signatures.",
+      "record": {
+        "type": "object",
+        "required": ["sessionId", "appDid", "startedAt", "endedAt", "schemaVersion", "encounters"],
+        "properties": {
+          "sessionId": { "type": "string", "maxLength": 64 },
+          "appDid": { "type": "string", "format": "did" },
+          "startedAt": { "type": "string", "format": "datetime" },
+          "endedAt": { "type": "string", "format": "datetime" },
+          "schemaVersion": { "type": "integer", "minimum": 1 },
+          "encounters": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 2000,
+            "items": { "type": "ref", "ref": "#encounter" }
+          }
+        }
+      }
+    },
+    "encounter": {
+      "type": "object",
+      "required": ["eventId", "kind", "outcome", "offsetMs"],
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 64 },
+        "kind": { "type": "string", "knownValues": ["morpheme", "lemma", "compound", "grammarPattern"] },
+        "patternId": { "type": "string", "maxLength": 128 },
+        "unifiedEntryId": { "type": "string", "minLength": 5, "maxLength": 5 },
+        "headwordGroupId": { "type": "string", "minLength": 5, "maxLength": 5 },
+        "morphemePosition": { "type": "integer", "minimum": 0 },
+        "structuralType": {
+          "type": "string",
+          "knownValues": ["EF_ending", "EP_postposition", "ES_suffix", "ET_conjunction", "EV_verb_suffix", "EN_noun_suffix"]
+        },
+        "outcome": {
+          "type": "string",
+          "knownValues": ["auto_read", "lookup", "hover", "click", "marked_known", "marked_unknown", "mined", "reviewed_again", "reviewed_correct", "reviewed_incorrect"]
+        },
+        "Y": { "type": "integer", "enum": [0, 1] },
+        "offsetMs": { "type": "integer", "minimum": 0, "description": "Event time in ms after the batch's startedAt." },
+        "latencyMs": { "type": "integer", "minimum": 0 },
+        "candidateAnalyses": { "type": "array", "maxLength": 8, "items": { "type": "ref", "ref": "#candidateAnalysis" } },
+        "register": { "type": "string", "knownValues": ["formal_written", "formal_speech", "informal_speech", "colloquial", "literary"] },
+        "sourceRef": { "type": "string", "maxLength": 128, "description": "Opaque id of the source sentence. Never the sentence text." }
+      }
+    },
+    "candidateAnalysis": {
+      "type": "object",
+      "required": ["freq"],
+      "properties": {
+        "candidatePatternId": { "type": "string", "maxLength": 128 },
+        "morphemeTags": { "type": "array", "maxLength": 16, "items": { "type": "string", "maxLength": 16 } },
+        "freq": { "type": "integer", "minimum": 0, "description": "Parser ranking score. Integer because atproto records cannot hold floats." }
+      }
+    }
+  }
+}

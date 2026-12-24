@@ -13,11 +13,17 @@ mkdirSync(TMP_DIR, { recursive: true });
 rmSync(OUT_DIR, { recursive: true, force: true });
 mkdirSync(OUT_DIR, { recursive: true });
 
-const files = readdirSync(LEXICONS_DIR).filter((f) => f.endsWith(".yaml"));
+const sources = readdirSync(LEXICONS_DIR).filter((f) => /\.(json|yaml)$/.test(f));
 
-for (const file of files) {
-  const yaml = readFileSync(join(LEXICONS_DIR, file), "utf-8");
-  const json = parseYaml(yaml);
+const ids: string[] = [];
+
+for (const file of sources) {
+  const text = readFileSync(join(LEXICONS_DIR, file), "utf-8");
+  const json = file.endsWith(".yaml") ? parseYaml(text) : JSON.parse(text);
+  // `extends` is not part of the Lexicon language. lex-cli copies it into
+  // lexicons.ts, where it fails the LexiconDoc type, so leave it out.
+  for (const def of Object.values<{ extends?: string }>(json.defs)) delete def.extends;
+  ids.push(json.id);
   const jsonFile = file.replace(/\.yaml$/, ".json");
   writeFileSync(join(TMP_DIR, jsonFile), JSON.stringify(json, null, 2));
 }
@@ -30,6 +36,15 @@ execSync(`${lexCli} gen-api --yes ${OUT_DIR} ${TMP_DIR}/*.json`, {
 });
 
 rmSync(TMP_DIR, { recursive: true, force: true });
+
+// lex-cli prints "Invalid lexicon" for a file it cannot parse, leaves it out and
+// exits 0. Fail the build if any source did not reach the output.
+const generated = readFileSync(join(OUT_DIR, "lexicons.ts"), "utf-8");
+const skipped = sources.filter((_, i) => !generated.includes(`id: '${ids[i]}'`));
+if (skipped.length > 0) {
+  console.error(`Lexicons skipped by codegen:\n  ${skipped.join("\n  ")}`);
+  process.exit(1);
+}
 
 const generatedIndex = join(OUT_DIR, "index.ts");
 const content = readFileSync(generatedIndex, "utf-8");
