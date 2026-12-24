@@ -135,6 +135,11 @@
             "minimum": 0,
             "maximum": 10000,
             "description": "Pre-computed difficulty score for this morpheme pattern"
+          },
+          "provenance": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterProvenance",
+            "description": "Optional session, document, version and visibility facts for this encounter."
           }
         }
       }

@@ -233,6 +233,84 @@
         "literary_style"
       ],
       "description": "Canonical speech style code (Glossary Part 8.4).\n"
+    },
+    "encounterProvenance": {
+      "type": "object",
+      "description": "Optional provenance and visibility facts for one encounter aggregate: where it happened and with which parser, dictionary and model versions. All fields are optional so existing producers stay valid. Raw facts only; no derived scores.\n",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Reading session the encounter belongs to; matches tools.spec.lifecycle.session.started."
+        },
+        "docId": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Document the unit was read in (a content-addressed or app-local id, never the text)."
+        },
+        "unitId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Id of the unit the aggregate is for (hanja, eojeol, lemma or morpheme unit id as defined in platform-db #156)."
+        },
+        "parseVersion": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Version of the parser (bibim bundle) that produced the analysis."
+        },
+        "lexVersion": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Version of the dictionary snapshot the ids resolve against."
+        },
+        "modelVersions": {
+          "type": "array",
+          "maxLength": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "description": "Versions of any other models that influenced the recorded analysis, as name@version strings."
+        },
+        "visibleMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total milliseconds the unit was on screen in this document. With firstVisibleAt it makes latencyMs measurable."
+        },
+        "firstVisibleAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the unit first became visible in this document."
+        }
+      }
+    },
+    "encounterAggregate": {
+      "type": "object",
+      "description": "Counters for one aggregate per (learner, unit, document). Publish one record per aggregate, never one per occurrence, as morpheme.encountered does with contexts.\n",
+      "properties": {
+        "encounterCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Occurrences of the unit in the document."
+        },
+        "firstEncounteredAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "lastEncounteredAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      }
+    },
+    "unitIdList": {
+      "type": "array",
+      "maxLength": 32,
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      },
+      "description": "Unit ids, in analysis order."
     }
   }
 }

@@ -1,0 +1,84 @@
+{
+  "lexicon": 1,
+  "id": "tools.spec.event.eojeol.encountered",
+  "description": "An eojeol (whitespace-delimited unit) was encountered during reading, with the analysis chosen for it and the ids of its units. Gives the L2 level a record of its own. One aggregate per (learner, eojeol, document).\n",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "extends": "tools.spec.event.defs#signedEventBase",
+      "record": {
+        "type": "object",
+        "required": [
+          "learnerDid",
+          "sourceId",
+          "surface",
+          "hostEojeol",
+          "outcome",
+          "encounteredAt"
+        ],
+        "properties": {
+          "learnerDid": {
+            "type": "string",
+            "format": "did"
+          },
+          "sourceId": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Reference to the parent sentence.read event."
+          },
+          "surface": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Surface eojeol as it appeared in the text."
+          },
+          "hostEojeol": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostEojeol",
+            "description": "Eojeol the unit appeared in, and its position."
+          },
+          "chosenAnalysis": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#candidateAnalysisRef",
+            "description": "The analysis the parser chose for this eojeol. Raw parse output only."
+          },
+          "unitIds": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#unitIdList",
+            "description": "Ids of the units (morphemes, lemmas) that make up the chosen analysis, so the eojeol level can be rebuilt without joining morpheme rows."
+          },
+          "outcome": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterOutcome"
+          },
+          "Y": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "Precomputed BKT-grade Y from outcome. Optional."
+          },
+          "aggregate": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterAggregate"
+          },
+          "provenance": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterProvenance"
+          },
+          "encounteredAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "UTC time of the encounter, used for sequencing and eventId dedupe."
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Milliseconds from the unit becoming visible to the outcome. Optional."
+          }
+        }
+      }
+    }
+  }
+}
