@@ -1,0 +1,86 @@
+{
+  "lexicon": 1,
+  "id": "tools.spec.event.hanja.encountered",
+  "description": "A hanja (Sino-Korean character) was encountered inside a Korean word during reading, e.g. 職 and 員 in 직원. One aggregate per (learner, character, host entry, document), not one record per occurrence.\n",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "extends": "tools.spec.event.defs#signedEventBase",
+      "record": {
+        "type": "object",
+        "required": [
+          "learnerDid",
+          "sourceId",
+          "character",
+          "hostEntryId",
+          "hostEojeol",
+          "outcome",
+          "encounteredAt"
+        ],
+        "properties": {
+          "learnerDid": {
+            "type": "string",
+            "format": "did"
+          },
+          "sourceId": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Reference to the parent sentence.read event."
+          },
+          "character": {
+            "type": "string",
+            "maxLength": 8,
+            "description": "The hanja character (e.g. 職)."
+          },
+          "hostEntryId": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 5,
+            "description": "5-character base62 unified_entries id of the headword the hanja belongs to (e.g. 직원)."
+          },
+          "hostEojeol": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#hostEojeol",
+            "description": "Eojeol the unit appeared in, and its position."
+          },
+          "headwordPosition": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0-based position of the character within the host headword's hanja spelling (職員: 職=0, 員=1)."
+          },
+          "outcome": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterOutcome"
+          },
+          "Y": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "Precomputed BKT-grade Y from outcome. Optional."
+          },
+          "aggregate": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterAggregate"
+          },
+          "provenance": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterProvenance"
+          },
+          "encounteredAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "UTC time of the encounter, used for sequencing and eventId dedupe."
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Milliseconds from the unit becoming visible to the outcome. Optional."
+          }
+        }
+      }
+    }
+  }
+}

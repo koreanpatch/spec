@@ -99,6 +99,11 @@
             "type": "ref",
             "ref": "#sentenceContext",
             "description": "Copyright-safe source context. Full sentence surface text must NEVER appear on the public firehose (see RECORD_REFERENCE_HIERARCHY.md S5); the source sentence is identified by contentHash and joined server-side, and its full text lives only in a Tier B record."
+          },
+          "provenance": {
+            "type": "ref",
+            "ref": "tools.spec.event.encounterDefs#encounterProvenance",
+            "description": "Optional session, document, version and visibility facts for this encounter."
           }
         }
       }
